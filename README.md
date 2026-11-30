@@ -21,8 +21,13 @@ Evaluated on cloud GPUs using a frozen 12-layer GPT-2 (`768d`):
 | Dynamic State-Update Recall (Delta Vault) | **73.3%** |
 
 ## Quick Start
-1. Open `YOUR_NOTEBOOK_OR_SCRIPT_NAME` in Google Colab (T4 GPU or higher recommended) or run locally with PyTorch installed:
+1. Open context_frame_vault.py  in Google Colab (T4 GPU or higher recommended) or run locally with PyTorch installed:
    ```bash
    pip install torch transformers
    python context_frame_vault.py
-   
+   2. Run the evaluation cells/script to reproduce the static passkey and dynamic state-update benchmarks.
+
+## Current Limitations & Next Steps
+- **Dynamic update gap:** Static recall is strong (96.7%), while dynamic state overwrites sit at 73.3%—improving overwrite precision without adding latency overhead is the main active problem.
+- **Scaling:** Testing multi-head memory slot allocations, longer sequence lengths, and larger open-weights models beyond GPT-2.
+- 
